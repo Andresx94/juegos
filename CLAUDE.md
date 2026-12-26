@@ -5,7 +5,7 @@ Repositorio **público** con todos los juegos de Andres. Cada juego es una carpe
 | Juego | Carpeta | Estado |
 | --- | --- | --- |
 | Golden Chip | `golden-chip` | Hecho. Leer [golden-chip/CLAUDE.md](golden-chip/CLAUDE.md) |
-| Subasta | `subasta` | Por empezar |
+| Subasta | `subasta` | Demo publicada. Leer [subasta/docs/plan.md](subasta/docs/plan.md) |
 
 - Repo: `Andresx94/juegos`, rama `main`. Antes Golden Chip vivía en `Andresx94/golden-chip`, que queda como respaldo.
 - **Es público:** nunca poner llaves, contraseñas, direcciones de servidores ni datos personales.

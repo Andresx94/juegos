@@ -24,6 +24,10 @@ try {
   /* sin guardado: se empieza de cero */
 }
 
+// Andres eligió Puesto. Los otros dos diseños se comparan abriendo la página con #disenos.
+demo.hidden = location.hash !== "#disenos";
+if (demo.hidden) e.diseno = "puesto";
+
 let reloj = 0;
 let tocado = 0; // cuándo cambió la partida, para no leer un doble toque como otra decisión
 
@@ -227,12 +231,11 @@ function verInvitar() {
   const filas = e.nombres
     .map((n, i) => `<li>${limpio(n)}<span>${i <= e.entraron ? "Ya está" : "Falta entrar"}</span></li>`)
     .join("");
-  const faltan = e.nombres.length - 1 - e.entraron;
   return `<section class="pantalla"><div class="barra">${icono("salir", "Volver", EQUIS)}</div>
     <h1>Invitar</h1><div class="rollo"><div style="height:16px"></div><div class="codigo">K7Q2</div>
     ${boton("compartir", "Mandar el enlace", "normal")}
     <ul class="entraron">${filas}</ul></div>
-    <p class="nota">${faltan ? "Quien no entre juega desde este teléfono" : "Están todos"}</p>
+    <p class="nota">Es una demo: los otros teléfonos juegan solos</p>
     ${boton("arrancar", "Empezar")}${boton("invitado", "Demo: verlo como invitado", "texto")}</section>`;
 }
 

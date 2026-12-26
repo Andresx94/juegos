@@ -30,6 +30,7 @@ body {
   display: flex;
   flex-direction: column;
   height: 100dvh;
+  padding-top: env(safe-area-inset-top);
 }
 button,
 input {
@@ -65,10 +66,13 @@ button:active {
   justify-content: center;
   align-items: center;
   gap: 4px;
-  padding: env(safe-area-inset-top) 8px 0;
+  padding: 0 8px;
   background: #000;
   color: #ccc;
   font-size: 14px;
+}
+#demo[hidden] {
+  display: none;
 }
 #demo button {
   min-height: 44px;

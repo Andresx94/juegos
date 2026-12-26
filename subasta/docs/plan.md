@@ -1,6 +1,6 @@
 # Plan de Subasta
 
-Estado: demo lista, esperando que Andres elija un diseño y confirme las [reglas](reglas.md). La app no está empezada.
+Estado (2026-12-26): Andres eligió **Puesto** y pidió publicar la demo. Faltan confirmar las dudas de las [reglas](reglas.md). La app no está empezada: lo publicado es la demo.
 
 ## Idea
 
@@ -18,7 +18,7 @@ Un remate en la Cancha: toldo azul, cartulinas con números y un dado. La app ti
 
 ## Tres maneras de ver la partida
 
-- **Puesto (recomendado):** una fila por persona. Se encienden los que necesitan el número y se toca la fila. Nada cambia de lugar.
+- **Puesto (elegido):** una fila por persona. Se encienden los que necesitan el número y se toca la fila. Nada cambia de lugar.
 - **Remate:** solo quien juega, con el dado grande y botones. No se ve a los demás.
 - **Pizarra:** ordenada por número, con quién necesita cada uno. Con muchas personas y 2 o 3 dados se aprieta.
 
@@ -46,8 +46,8 @@ Vistas solo en su descripción o en artículos, sin probar las apps:
 ## La demo
 
 ```powershell
-node subasta/mock/armar.mjs    # crea subasta/mock/dist/subasta-demo.html, abre sin internet
+npm run build -w subasta       # crea subasta/dist/index.html, un solo archivo
 node subasta/mock/probar.mjs   # prueba las reglas
 ```
 
-La barra negra de arriba cambia el diseño; no es parte del juego. En "Cada uno", los otros teléfonos son inventados y juegan solos.
+Para comparar los tres diseños, abrirla con `#disenos` al final de la dirección. En "Cada uno", los otros teléfonos son inventados y juegan solos.
