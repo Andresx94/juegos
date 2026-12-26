@@ -1,0 +1,679 @@
+/* Subasta, demo. El toldo azul de la Cancha y cartulinas con números a marcador. */
+@font-face {
+  font-family: Rubik;
+  src: url("__FUENTE__") format("woff2");
+  font-weight: 300 900;
+}
+:root {
+  --toldo: #13489a;
+  --hondo: #0d3576;
+  --papel: #f7f9ff;
+  --tinta: #0c1c3d;
+  --fluor: #f5f03c;
+  --suave: #c3d5f7;
+  --salir: cubic-bezier(0.23, 1, 0.32, 1);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  height: 100%;
+  overscroll-behavior: none;
+}
+body {
+  background: var(--hondo);
+  color: var(--papel);
+  font: 500 16px/1.3 Rubik, system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+}
+button {
+  touch-action: manipulation;
+  cursor: pointer;
+  transition: transform 0.12s var(--salir);
+}
+button:active {
+  transform: scale(0.97);
+}
+:focus-visible {
+  outline: 3px solid var(--fluor);
+  outline-offset: 2px;
+}
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Barra de la demo: no es parte del juego */
+#demo {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: env(safe-area-inset-top) 8px 0;
+  background: #000;
+  color: #ccc;
+  font-size: 14px;
+}
+#demo button {
+  min-height: 44px;
+  padding: 0 14px;
+}
+#demo [aria-pressed="true"] {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 3px;
+}
+
+/* El fondo lleva las dobleces de un toldo recién abierto */
+#app {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), #ffffff12 50%, transparent calc(50% + 1px)),
+    repeating-linear-gradient(0deg, transparent 0 178px, #ffffff12 179px, transparent 180px),
+    var(--toldo);
+}
+.pantalla {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px calc(12px + env(safe-area-inset-bottom));
+}
+.rollo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 -16px;
+  padding: 0 16px;
+}
+h1 {
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Botones */
+.fuerte,
+.normal {
+  width: 100%;
+  min-height: 60px;
+  border-radius: 14px;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 8px 16px;
+  flex: none;
+}
+.fuerte {
+  background: var(--fluor);
+  color: var(--tinta);
+}
+.normal {
+  background: var(--hondo);
+}
+.fuerte:disabled {
+  background: var(--hondo);
+  color: var(--suave);
+}
+.texto {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.icono {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.icono svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icono:disabled {
+  opacity: 0;
+}
+
+/* Armar la mesa */
+.titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 10px;
+}
+.linea {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+.opciones {
+  display: flex;
+  background: var(--hondo);
+  border-radius: 12px;
+  padding: 4px;
+}
+.opciones button {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-weight: 700;
+}
+.opciones [aria-pressed="true"] {
+  background: var(--papel);
+  color: var(--tinta);
+}
+.pasos {
+  display: flex;
+  align-items: center;
+  background: var(--hondo);
+  border-radius: 12px;
+  padding: 4px;
+}
+.pasos b {
+  width: 40px;
+  text-align: center;
+  font-size: 22px;
+}
+.personas {
+  list-style: none;
+  padding: 8px 0 0;
+}
+.personas li {
+  display: flex;
+  margin-bottom: 8px;
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: 12px;
+}
+.personas input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 12px;
+}
+.personas .icono {
+  height: 52px;
+}
+.nota {
+  min-height: 32px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--suave);
+  font-size: 15px;
+}
+.falta {
+  color: var(--fluor);
+}
+.codigo {
+  background: var(--papel);
+  color: var(--tinta);
+  text-align: center;
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 18px 0;
+  margin: 8px 0 12px;
+  border-radius: 6px;
+  transform: rotate(-1.5deg);
+}
+.entraron {
+  list-style: none;
+  padding: 14px 0;
+}
+.entraron li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.entraron span {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--suave);
+}
+.elige {
+  display: grid;
+  gap: 10px;
+  padding-top: 16px;
+}
+
+/* Partida: lo de arriba */
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 48px;
+  margin: 0 -10px;
+  flex: none;
+}
+.turno {
+  font-size: 26px;
+  font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dados {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  height: var(--alto, 92px);
+  flex: none;
+}
+.dado {
+  /* con 3 dados y la suma tiene que entrar en 320 px */
+  width: min(var(--alto, 92px), calc((min(100vw, 460px) - 130px) / var(--d)));
+  aspect-ratio: 1;
+}
+.dado rect {
+  fill: var(--papel);
+}
+.dado circle {
+  fill: var(--tinta);
+}
+.quieto {
+  opacity: 0.35;
+}
+.gira {
+  animation: gira 0.38s var(--salir);
+}
+.gira:nth-child(2) {
+  animation-duration: 0.46s;
+}
+.suma {
+  font-size: 48px;
+  font-weight: 900;
+  min-width: 64px;
+  text-align: center;
+}
+@keyframes gira {
+  from {
+    transform: translateY(-26px) rotate(-200deg) scale(0.95);
+  }
+}
+.aviso {
+  height: 50px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+/* Cartulinas con los números */
+.numeros {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-end;
+}
+.numero {
+  position: relative;
+  flex: 0 1 46px;
+  min-width: 0;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: 4px;
+  font-size: 26px;
+  font-weight: 900;
+}
+.numero:nth-child(odd) {
+  transform: rotate(-2deg);
+}
+.numero:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+.numero.vacio {
+  background: none;
+  box-shadow: inset 0 0 0 2px #ffffff40;
+}
+.numero.sale {
+  background: var(--fluor);
+}
+.numero.fuera {
+  background: var(--hondo);
+  color: #8fabdf;
+}
+.numero.fuera::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: calc(50% - 2.5px);
+  height: 5px;
+  border-radius: 3px;
+  background: var(--papel);
+  rotate: -28deg;
+}
+.numero.recien::after {
+  transform-origin: left;
+  animation: raya 0.28s var(--salir);
+}
+@keyframes raya {
+  from {
+    transform: scaleX(0);
+  }
+}
+.muchos .numeros {
+  gap: 4px;
+}
+.muchos .numero {
+  font-size: 17px;
+  letter-spacing: -0.04em;
+}
+.muchos .quien {
+  width: 80px;
+}
+
+/* 1. Puesto: una fila por persona, se toca la fila */
+.filas {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 8px;
+}
+.fila {
+  flex: 1 0 58px;
+  max-height: 76px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  text-align: left;
+}
+.fila.toca {
+  background: var(--hondo);
+}
+.fila.apagada {
+  opacity: 0.45;
+}
+.fila.viva {
+  background: var(--hondo);
+  box-shadow: inset 0 0 0 3px var(--fluor);
+}
+.fila:disabled {
+  cursor: default;
+  transform: none;
+}
+.quien {
+  width: 92px;
+  flex: none;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.quien > * {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quien small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fluor);
+}
+
+/* 2. Remate: un solo asunto a la vez */
+.remate {
+  --alto: clamp(110px, 24vh, 190px);
+}
+.remate .turno {
+  font-size: 34px;
+}
+.remate .centro {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+}
+.remate .centro .turno {
+  max-width: 100%;
+}
+.remate .numeros {
+  flex: none;
+  width: 100%;
+  justify-content: center;
+  gap: 8px;
+}
+.remate .numero {
+  flex-basis: 64px;
+  height: 68px;
+  font-size: 38px;
+}
+.remate.muchos .numero {
+  font-size: 22px;
+}
+.espera {
+  min-height: 60px;
+  font-size: 18px;
+}
+.acciones {
+  min-height: 160px;
+  justify-content: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: none;
+}
+.dos {
+  display: flex;
+  gap: 8px;
+}
+.dos button {
+  flex: 1;
+  font-size: 18px;
+  padding: 8px;
+}
+.compradores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.compradores button {
+  min-height: 56px;
+  padding: 0 8px;
+  border-radius: 14px;
+  background: var(--papel);
+  color: var(--tinta);
+  font-size: 18px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 3. Pizarra: ordenada por número */
+.pizarra {
+  --alto: 64px;
+}
+.casillas {
+  display: grid;
+  grid-template-columns: repeat(var(--columnas), minmax(0, 1fr));
+  grid-auto-rows: minmax(74px, auto);
+  gap: 6px;
+  padding-bottom: 8px;
+}
+.casilla {
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: 4px;
+  padding: 4px 8px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.casilla b {
+  display: block;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.casilla.libre {
+  background: var(--hondo);
+  color: #8fabdf;
+}
+.casilla.sale {
+  background: var(--fluor);
+  color: var(--tinta);
+}
+.pizarra .cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Final */
+.puestos {
+  list-style: none;
+  padding: 12px 0;
+}
+.puestos li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 8px 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+.puestos b {
+  width: 30px;
+  text-align: right;
+  font-weight: 900;
+}
+.puestos li:first-child {
+  background: var(--fluor);
+  color: var(--tinta);
+  border-radius: 6px;
+  padding: 14px 12px;
+  margin-bottom: 8px;
+  font-size: 34px;
+  font-weight: 900;
+  transform: rotate(-1.5deg);
+  animation: cae 0.45s var(--salir);
+}
+@keyframes cae {
+  from {
+    opacity: 0;
+    transform: rotate(-7deg) scale(1.15);
+  }
+}
+.puestos small {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--suave);
+}
+
+dialog {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 460px;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  padding: 24px 20px calc(16px + env(safe-area-inset-bottom));
+  background: var(--papel);
+  color: var(--tinta);
+}
+dialog[open] {
+  animation: sube 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+dialog::backdrop {
+  background: #061733b3;
+}
+@keyframes sube {
+  from {
+    transform: translateY(100%);
+  }
+}
+dialog ol {
+  padding: 14px 0 20px 24px;
+  font-size: 18px;
+}
+dialog li {
+  padding: 5px 0;
+}
+dialog p {
+  padding: 8px 0 20px;
+}
+dialog .texto {
+  width: 100%;
+  margin-top: 6px;
+}
+@media (max-height: 640px) {
+  .filas .fila {
+    flex-basis: 48px;
+  }
+  .puesto {
+    --alto: 72px;
+  }
+  .remate {
+    --alto: 92px;
+  }
+  .remate .numero {
+    height: 54px;
+  }
+  .compradores {
+    max-height: 120px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

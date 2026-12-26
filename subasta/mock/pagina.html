@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>Subasta (demo)</title>
+    <style>
+      /*ESTILO*/
+    </style>
+  </head>
+  <body>
+    <nav id="demo" aria-label="Diseños de la demo">
+      Demo
+      <button data-d="puesto">Puesto</button>
+      <button data-d="remate">Remate</button>
+      <button data-d="pizarra">Pizarra</button>
+    </nav>
+    <main id="app"></main>
+    <p id="voz" class="oculto" aria-live="polite"></p>
+
+    <dialog id="ayuda" aria-labelledby="t-ayuda">
+      <h2 id="t-ayuda">Cómo se juega</h2>
+      <ol>
+        <li>Cada uno tira y junta sus números.</li>
+        <li>Por turnos, se tira otra vez. Si el número te sirve, táchalo.</li>
+        <li>O véndelo a quien lo necesite. El precio se arregla en la mesa.</li>
+        <li>Gana el primero que tacha todo. Se sigue hasta que quede uno.</li>
+      </ol>
+      <button class="fuerte" data-cerrar>Entendido</button>
+    </dialog>
+    <dialog id="salir" aria-labelledby="t-salir">
+      <h2 id="t-salir">¿Dejar esta partida?</h2>
+      <p>Se pierde lo que va jugado.</p>
+      <button class="fuerte" data-cerrar>Seguir jugando</button>
+      <button class="texto" data-cerrar data-a="mesa">Dejar la partida</button>
+    </dialog>
+    <script>
+      /*CODIGO*/
+    </script>
+  </body>
+</html>
