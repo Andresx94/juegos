@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "golden-chip"
+    "golden-chip",
+    "subasta"
   ],
   "scripts": {
     "lint": "eslint .",

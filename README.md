@@ -5,6 +5,7 @@ Juegos para el teléfono, para una noche con amigos. Cada uno vive en su carpeta
 | Juego | Carpeta | Dirección |
 | --- | --- | --- |
 | Golden Chip, un alcoholímetro de broma | [golden-chip](golden-chip/README.md) | https://andresx94.github.io/juegos/golden-chip/ |
+| Subasta, dados y remates (demo) | [subasta](subasta/docs/reglas.md) | https://andresx94.github.io/juegos/subasta/ |
 
 Funcionan sin cuentas y guardan todo en el teléfono.
 
